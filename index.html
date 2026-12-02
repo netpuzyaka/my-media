@@ -2,58 +2,39 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>🎵 Мои песни</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   :root {
-    --bg: #0d0d10;
-    --card: #16161c;
-    --hover: #1e1e26;
-    --border: #26262e;
-    --text: #f0f0f4;
-    --muted: #8a8a96;
-    --accent: #7c5cff;
-    --accent-2: #a78bfa;
-    --badge-bg: rgba(124, 92, 255, .15);
-    --badge-text: #a78bfa;
-    --focus-ring: rgba(124, 92, 255, .25);
-    --header-bg: rgba(13, 13, 16, .92);
+    --bg: #0a1428; --card: #142138; --hover: #1c2d4a;
+    --border: #2a3f5f; --text: #e8f0ff; --muted: #8fa5c5;
+    --accent: #ffd700; --accent-2: #ffe870;
+    --badge-bg: rgba(255,215,0,.15); --badge-text: #ffe870;
+    --focus-ring: rgba(255,215,0,.25);
+    --header-bg: rgba(10,20,40,.92);
+    --shadow: 0 4px 20px rgba(255,215,0,.06);
+  }
+  body:not(.xmas) {
+    --bg: #0d0d10; --card: #16161c; --hover: #1e1e26;
+    --border: #26262e; --text: #f0f0f4; --muted: #8a8a96;
+    --accent: #7c5cff; --accent-2: #a78bfa;
+    --badge-bg: rgba(124,92,255,.15); --badge-text: #a78bfa;
+    --focus-ring: rgba(124,92,255,.25);
+    --header-bg: rgba(13,13,16,.92);
     --shadow: 0 4px 20px rgba(0,0,0,.3);
   }
-
-  body.xmas {
-    --bg: #0a1428;
-    --card: #142138;
-    --hover: #1c2d4a;
-    --border: #2a3f5f;
-    --text: #e8f0ff;
-    --muted: #8fa5c5;
-    --accent: #ffd700;
-    --accent-2: #ffe870;
-    --badge-bg: rgba(255, 215, 0, .15);
-    --badge-text: #ffe870;
-    --focus-ring: rgba(255, 215, 0, .25);
-    --header-bg: rgba(10, 20, 40, .92);
-    --shadow: 0 4px 20px rgba(255, 215, 0, .06);
-  }
-
   html, body { min-height: 100%; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: var(--bg); color: var(--text);
-    transition: background .4s ease, color .4s ease;
+    transition: background .4s, color .4s;
     overflow-x: hidden;
+    padding-bottom: 140px; /* Место для плеера и панели выбора */
   }
-
-  /* --- Лёгкий CSS-снегопад: 1 псевдоэлемент, 1 анимация --- */
   body.xmas::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    pointer-events: none;
-    opacity: .55;
+    content: ''; position: fixed; inset: 0; z-index: 100;
+    pointer-events: none; opacity: .55;
     background-image:
       radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,.9), transparent 60%),
       radial-gradient(2px 2px at 30% 60%, rgba(255,255,255,.7), transparent 60%),
@@ -73,128 +54,157 @@
     to   { background-position: 0 400px; }
   }
 
-  /* --- Шапка --- */
   header {
     position: sticky; top: 0; z-index: 200;
     background: var(--header-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
-    padding: 14px 20px;
+    padding: 12px 16px;
     transition: background .4s, border-color .4s, box-shadow .4s;
   }
-  body.xmas header { box-shadow: 0 2px 20px rgba(255, 215, 0, .08); }
-
+  body.xmas header { box-shadow: 0 2px 20px rgba(255,215,0,.08); }
   .head-row {
-    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
     max-width: 1100px; margin: 0 auto;
   }
   .head-row + .head-row { margin-top: 10px; }
-
-  h1 { font-size: 19px; margin-right: auto; white-space: nowrap; }
-  h1 .emoji { display: inline-block; }
-  body.xmas h1 .emoji { animation: swing 3s ease-in-out infinite; }
+  h1 { font-size: 18px; margin-right: auto; white-space: nowrap; }
+  body.xmas h1 .emoji { display: inline-block; animation: swing 3s ease-in-out infinite; }
   @keyframes swing {
-    0%, 100% { transform: rotate(0); }
-    25%      { transform: rotate(-8deg); }
-    75%      { transform: rotate(8deg); }
+    0%,100% { transform: rotate(0); }
+    25%     { transform: rotate(-8deg); }
+    75%     { transform: rotate(8deg); }
   }
-
-  #stats { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-
-  input, select, button {
+  #stats { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  
+  input, select, button, .btn-link {
     background: var(--card); border: 1px solid var(--border);
-    color: var(--text); padding: 9px 12px; border-radius: 8px;
+    color: var(--text); padding: 8px 12px; border-radius: 8px;
     font-size: 14px; outline: none; font-family: inherit;
     transition: border-color .2s, background .2s, color .2s;
   }
-  input:focus, select:focus, button:focus-visible {
+  input:focus, select:focus, button:focus-visible, .btn-link:focus-visible {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px var(--focus-ring);
   }
-  #search { flex: 1; min-width: 180px; }
-
-  button { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-  button:hover { background: var(--hover); border-color: var(--accent); }
-
-  .icon-btn {
-    padding: 8px 12px; font-size: 16px; line-height: 1;
-    min-width: 42px; justify-content: center;
+  #search { flex: 1; min-width: 100%; margin-bottom: 4px; }
+  
+  /* Фильтры на мобилках в 2 колонки */
+  .filters-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%;
   }
+  .filters-row select { width: 100%; }
 
-  .btn-group { position: relative; }
-  .dropdown {
-    position: absolute; top: calc(100% + 6px); right: 0;
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 10px; padding: 6px; min-width: 180px;
-    box-shadow: var(--shadow); z-index: 20;
-    display: none;
+  button, .btn-link { 
+    cursor: pointer; display: inline-flex; align-items: center; 
+    justify-content: center; gap: 6px; text-decoration: none;
+    white-space: nowrap;
   }
-  .dropdown.open { display: block; }
-  .dropdown button {
-    width: 100%; text-align: left; border: none; background: transparent;
-    padding: 8px 12px; font-size: 14px; justify-content: flex-start;
-  }
-  .dropdown button:hover { background: var(--hover); }
+  button:hover, .btn-link:hover { background: var(--hover); border-color: var(--accent); }
+  .icon-btn { padding: 8px 10px; font-size: 16px; min-width: 40px; }
+  .dl-btn { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
+  .dl-btn:hover { background: var(--accent-2); border-color: var(--accent-2); }
+  .btn-outline { background: transparent; border-color: var(--border); }
 
-  /* --- Список --- */
-  main {
-    max-width: 1100px; margin: 0 auto; padding: 10px 12px 80px;
-  }
+  main { max-width: 1100px; margin: 0 auto; padding: 12px 8px 20px; }
+  
   .row {
-    display: grid; grid-template-columns: 48px 1fr auto;
-    gap: 14px; align-items: center; padding: 10px 14px;
+    display: grid; grid-template-columns: 32px 44px 1fr auto;
+    gap: 10px; align-items: center; padding: 8px 12px;
     border-radius: 10px; transition: background .15s;
+    cursor: pointer;
   }
   .row:hover { background: var(--hover); }
+  .row.playing { background: var(--card); box-shadow: inset 3px 0 0 var(--accent); }
+  .row.selected { background: rgba(124,92,255,.1); }
+  body.xmas .row.selected { background: rgba(255,215,0,.1); }
 
+  /* Увеличенный чекбокс для мобилок */
+  .checkbox-wrapper {
+    display: flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px;
+  }
+  .checkbox-wrapper input[type="checkbox"] {
+    width: 20px; height: 20px; accent-color: var(--accent);
+    cursor: pointer;
+  }
+  
   .avatar {
-    width: 48px; height: 48px; border-radius: 10px;
+    width: 44px; height: 44px; border-radius: 8px;
     display: grid; place-items: center;
-    font-weight: 700; font-size: 15px; color: #fff;
-    letter-spacing: .5px;
-    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    font-weight: 700; font-size: 14px; color: #fff;
+    letter-spacing: .5px; box-shadow: 0 2px 8px rgba(0,0,0,.25);
     flex-shrink: 0;
   }
-
   .info { min-width: 0; }
   .title {
-    font-weight: 500; font-size: 15px; margin-bottom: 3px;
+    font-weight: 500; font-size: 14px; margin-bottom: 2px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .sub {
-    font-size: 13px; color: var(--muted);
+    font-size: 12px; color: var(--muted);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .sub .sep { opacity: .5; margin: 0 6px; }
-
-  .right { display: flex; align-items: center; gap: 12px; }
+  .sub .sep { opacity: .5; margin: 0 4px; }
+  .right { display: flex; align-items: center; gap: 8px; }
   .badge {
-    font-size: 11px; padding: 2px 7px; border-radius: 5px;
+    font-size: 10px; padding: 2px 6px; border-radius: 4px;
     background: var(--badge-bg); color: var(--badge-text);
     font-weight: 600; white-space: nowrap;
   }
   .dur {
-    color: var(--muted); font-size: 13px;
-    font-variant-numeric: tabular-nums; white-space: nowrap;
-    min-width: 40px; text-align: right;
+    color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums;
+    white-space: nowrap; min-width: 36px; text-align: right;
   }
-
-  .empty { text-align: center; color: var(--muted); padding: 80px 20px; }
+  .empty { text-align: center; color: var(--muted); padding: 60px 20px; }
   .empty .big { font-size: 40px; margin-bottom: 12px; opacity: .5; }
 
-  /* --- Адаптив --- */
-  @media (max-width: 640px) {
-    header { padding: 10px 12px; }
-    h1 { font-size: 17px; }
-    input, select, button { padding: 8px 10px; font-size: 13px; }
-    #search { min-width: 100%; }
-    .head-row { gap: 8px; }
-    .row { grid-template-columns: 40px 1fr auto; gap: 10px; padding: 8px 10px; }
-    .avatar { width: 40px; height: 40px; font-size: 13px; }
-    .title { font-size: 14px; }
-    .sub { font-size: 12px; }
-    .badge { display: none; }
+  /* Панель сохранения плейлиста */
+  #selection-bar {
+    position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%);
+    width: calc(100% - 24px); max-width: 500px;
+    background: var(--card); border: 1px solid var(--accent);
+    border-radius: 12px; padding: 12px 16px;
+    display: none; justify-content: space-between; align-items: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,.5); z-index: 160;
+    animation: slideUp .2s ease-out;
+  }
+  #selection-bar.show { display: flex; }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translate(-50%, 10px); }
+    to   { opacity: 1; transform: translate(-50%, 0); }
+  }
+  #sel-count { font-size: 14px; font-weight: 600; color: var(--accent); }
+  
+  /* Плеер */
+  #player-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 150;
+    background: var(--card); border-top: 1px solid var(--border);
+    padding: 8px 12px; display: flex; gap: 10px; align-items: center;
+    box-shadow: 0 -4px 20px rgba(0,0,0,.3);
+    height: 60px;
+  }
+  #player-bar audio { height: 40px; flex: 1; max-width: 400px; }
+  #now-playing {
+    font-size: 13px; color: var(--muted); flex: 1; min-width: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    display: none; /* Скрываем на мобилках, чтобы не мешать */
+  }
+  #now-playing.playing { color: var(--text); font-weight: 500; }
+
+  /* --- Мобильная оптимизация --- */
+  @media (min-width: 600px) {
+    #search { min-width: 200px; margin-bottom: 0; }
+    .filters-row { display: flex; flex-wrap: nowrap; width: auto; }
+    .filters-row select { width: auto; }
+    .head-row { flex-wrap: nowrap; }
+    .row { grid-template-columns: 32px 48px 1fr auto; gap: 14px; padding: 10px 14px; }
+    .avatar { width: 48px; height: 48px; font-size: 15px; }
+    .title { font-size: 15px; }
+    .sub { font-size: 13px; }
+    #now-playing { display: block; }
+    #selection-bar { bottom: 80px; }
+    main { padding: 20px 12px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -204,37 +214,51 @@
   }
 </style>
 </head>
-<body>
+<body class="xmas">
 
 <header>
   <div class="head-row">
-    <h1><span class="emoji">🎵</span> Мои песни</h1>
+    <h1><span class="emoji">🎵</span> Музыка</h1>
     <span id="stats"></span>
-    <button class="icon-btn" id="theme-btn" title="Новогодняя тема">🎄</button>
-    <div class="btn-group">
-      <button id="dl-btn" title="Скачать список">⬇ Скачать</button>
-      <div class="dropdown" id="dl-menu">
-        <button data-format="csv">📊 CSV (Excel)</button>
-        <button data-format="json">🔗 JSON</button>
-        <button data-format="txt">📝 Текст</button>
-      </div>
-    </div>
+    <button class="icon-btn" id="theme-btn" title="Тема">🎅</button>
+    <a href="https://cloud.mail.ru/public/qepC/GRpyghvmf" target="_blank" class="btn-link dl-btn">
+      ⬇ Скачать
+    </a>
   </div>
-  <div class="head-row">
-    <input id="search" placeholder="Поиск по названию, исполнителю, альбому…">
-    <select id="f-artist"><option value="">Все исполнители</option></select>
-    <select id="f-album"><option value="">Все альбомы</option></select>
-    <select id="sort">
-      <option value="album">По альбому</option>
-      <option value="title">По названию</option>
-      <option value="artist">По исполнителю</option>
-      <option value="year">По году</option>
-      <option value="duration">По длительности</option>
-    </select>
+  <div class="head-row" style="margin-top: 10px;">
+    <input id="search" placeholder="Поиск…">
+    <div class="filters-row">
+      <select id="f-artist"><option value="">Все исполнители</option></select>
+      <select id="f-album"><option value="">Все альбомы</option></select>
+      <select id="sort">
+        <option value="album">По альбому</option>
+        <option value="title">По названию</option>
+        <option value="artist">По исполнителю</option>
+        <option value="year">По году</option>
+        <option value="duration">По длительности</option>
+      </select>
+    </div>
   </div>
 </header>
 
 <main id="list"><div class="empty">Загрузка…</div></main>
+
+<!-- Панель выбора для сохранения плейлиста -->
+<div id="selection-bar">
+  <div style="display:flex; flex-direction:column; gap:4px;">
+    <span id="sel-count">Выбрано: 0</span>
+    <button id="btn-select-all" class="btn-outline" style="padding:2px 8px; font-size:11px; justify-content:flex-start;">Выбрать все на экране</button>
+  </div>
+  <div style="display:flex; gap:8px;">
+    <button id="btn-clear" class="btn-outline" style="padding: 8px 12px;">Сброс</button>
+    <button id="btn-save-txt" class="dl-btn">💾 Сохранить .txt</button>
+  </div>
+</div>
+
+<div id="player-bar">
+  <div id="now-playing">Ничего не играет</div>
+  <audio id="player" controls preload="none"></audio>
+</div>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -243,6 +267,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g,
 const fmt = s => !s ? '' : `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 
 let all = [], filtered = [];
+let selected = new Set(); // Хранит file-пути выбранных треков
 
 /* --- Тема --- */
 const THEME_KEY = 'music-theme-xmas';
@@ -251,9 +276,9 @@ function applyTheme(on) {
   $('theme-btn').textContent = on ? '🎅' : '🎄';
   try { localStorage.setItem(THEME_KEY, on ? '1' : '0'); } catch (_) {}
 }
-try { applyTheme(localStorage.getItem(THEME_KEY) === '1'); } catch (_) {}
-$('theme-btn').addEventListener('click', () =>
-  applyTheme(!document.body.classList.contains('xmas')));
+const storedTheme = localStorage.getItem(THEME_KEY);
+applyTheme(storedTheme === null ? true : storedTheme === '1');
+$('theme-btn').addEventListener('click', () => applyTheme(!document.body.classList.contains('xmas')));
 
 /* --- Аватары --- */
 function hashHue(str) {
@@ -272,7 +297,7 @@ function avatarStyle(artist) {
   return `background: linear-gradient(135deg, hsl(${h},65%,48%), hsl(${(h+40)%360},65%,38%));`;
 }
 
-/* --- Загрузка --- */
+/* --- Загрузка и фильтры --- */
 async function load() {
   try {
     const data = await (await fetch('songs.json', { cache: 'no-cache' })).json();
@@ -283,29 +308,45 @@ async function load() {
   } catch (e) {
     $('list').innerHTML =
       '<div class="empty"><div class="big">⚠️</div>Не удалось загрузить songs.json<br>' +
-      '<small style="opacity:.6">' + esc(e.message) +
-      '<br>Открой через локальный сервер: python -m http.server</small></div>';
+      '<small style="opacity:.6">' + esc(e.message) + '</small></div>';
   }
 }
 
 function buildFilters() {
-  const artists = [...new Set(all.map(s => s.artist).filter(Boolean))]
-    .sort((a, b) => a.localeCompare(b, 'ru'));
-  const albums = [...new Set(all.map(s => s.album).filter(Boolean))]
-    .sort((a, b) => a.localeCompare(b, 'ru'));
-  $('f-artist').innerHTML += artists.map(a => `<option>${esc(a)}</option>`).join('');
-  $('f-album').innerHTML  += albums.map(a => `<option>${esc(a)}</option>`).join('');
+  const artistMap = new Map();
+  all.forEach(s => {
+    if (!s.artist) return;
+    const parts = s.artist.split(/(?:[,;&]|\s+(?:feat|ft)\.?\s+)/i);
+    parts.forEach(p => {
+      const name = p.trim();
+      if (name && !artistMap.has(name.toLowerCase())) artistMap.set(name.toLowerCase(), name);
+    });
+  });
+  const artists = [...artistMap.values()].sort((a, b) => a.localeCompare(b, 'ru'));
+  
+  const albumMap = new Map();
+  all.forEach(s => {
+    if (!s.album) return;
+    const name = s.album.trim();
+    if (name && !albumMap.has(name.toLowerCase())) albumMap.set(name.toLowerCase(), name);
+  });
+  const albums = [...albumMap.values()].sort((a, b) => a.localeCompare(b, 'ru'));
+
+  $('f-artist').innerHTML = '<option value="">Все исполнители</option>' + 
+    artists.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
+  $('f-album').innerHTML = '<option value="">Все альбомы</option>' + 
+    albums.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
 }
 
 function apply() {
   const q = $('search').value.toLowerCase().trim();
-  const artist = $('f-artist').value;
-  const album  = $('f-album').value;
+  const artist = $('f-artist').value.toLowerCase();
+  const album  = $('f-album').value.toLowerCase();
   const sort   = $('sort').value;
 
   filtered = all.filter(s => {
-    if (artist && s.artist !== artist) return false;
-    if (album  && s.album  !== album)  return false;
+    if (artist && !(s.artist || '').toLowerCase().includes(artist)) return false;
+    if (album && (s.album || '').toLowerCase() !== album) return false;
     if (q && !`${s.title} ${s.artist} ${s.album}`.toLowerCase().includes(q)) return false;
     return true;
   });
@@ -329,14 +370,20 @@ function render() {
 
   if (!filtered.length) {
     $('list').innerHTML = '<div class="empty"><div class="big">🔍</div>Ничего не найдено</div>';
+    updateSelectionUI();
     return;
   }
 
   $('list').innerHTML = filtered.map(s => {
     const artist = s.artist || 'Неизвестный';
     const subs = [s.album, s.year].filter(Boolean).map(esc).join('<span class="sep">·</span>');
+    const isChecked = selected.has(s.file);
+    
     return `
-      <div class="row">
+      <div class="row ${isChecked ? 'selected' : ''}" data-file="${esc(s.file)}">
+        <div class="checkbox-wrapper">
+          <input type="checkbox" data-file="${esc(s.file)}" ${isChecked ? 'checked' : ''} aria-label="Выбрать">
+        </div>
         <div class="avatar" style="${avatarStyle(artist)}">${esc(initials(artist))}</div>
         <div class="info">
           <div class="title">${esc(s.title)}</div>
@@ -348,72 +395,107 @@ function render() {
         </div>
       </div>`;
   }).join('');
+
+  updateSelectionUI();
 }
 
-/* --- Скачивание --- */
-function csvEsc(v) {
-  const s = String(v ?? '');
-  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-}
+/* --- Воспроизведение и выбор --- */
+const player = $('player');
 
-function download(format) {
-  let content, mime, ext;
-  if (format === 'csv') {
-    const header = ['№','Название','Исполнитель','Альбом','Год','Трек','Жанр','Длительность'];
-    const rows = filtered.map((s, i) => [
-      i+1, s.title, s.artist, s.album, s.year || '', s.track || '',
-      s.genre || '', s.duration ? fmt(s.duration) : ''
-    ].map(csvEsc).join(','));
-    content = [header.join(','), ...rows].join('\r\n');
-    mime = 'text/csv;charset=utf-8';
-    ext = 'csv';
-  } else if (format === 'json') {
-    content = JSON.stringify({ total: filtered.length, songs: filtered }, null, 2);
-    mime = 'application/json;charset=utf-8';
-    ext = 'json';
-  } else {
-    content = filtered.map((s, i) =>
-      `${i+1}. ${s.artist} — ${s.title}` +
-      (s.album ? ` [${s.album}]` : '') +
-      (s.duration ? ` (${fmt(s.duration)})` : '')
-    ).join('\r\n');
-    mime = 'text/plain;charset=utf-8';
-    ext = 'txt';
+$('list').addEventListener('click', e => {
+  const cb = e.target.closest('input[type="checkbox"]');
+  if (cb) {
+    toggleSelect(cb.dataset.file, cb.checked);
+    return;
   }
+  const row = e.target.closest('.row');
+  if (row) playSong(row.dataset.file);
+});
 
-  // BOM — чтобы Excel/Блокнот правильно открыли русские буквы
-  const blob = new Blob(['\ufeff' + content], { type: mime });
+function playSong(file) {
+  const song = all.find(s => s.file === file);
+  if (!song) return;
+  player.src = file;
+  player.play().catch(() => {});
+  $('now-playing').textContent = `${song.artist} — ${song.title}`;
+  $('now-playing').classList.add('playing');
+  document.querySelectorAll('.row').forEach(r =>
+    r.classList.toggle('playing', r.dataset.file === file));
+  player.dataset.current = file;
+}
+
+player.addEventListener('ended', () => {
+  const idx = filtered.findIndex(s => s.file === player.dataset.current);
+  if (idx >= 0 && idx < filtered.length - 1) playSong(filtered[idx + 1].file);
+});
+
+/* --- Логика выбора и плейлиста --- */
+function toggleSelect(file, isSelected) {
+  if (isSelected) selected.add(file);
+  else selected.delete(file);
+  
+  const row = document.querySelector(`.row[data-file="${CSS.escape(file)}"]`);
+  if (row) {
+    row.classList.toggle('selected', isSelected);
+    const cb = row.querySelector('input[type="checkbox"]');
+    if (cb) cb.checked = isSelected;
+  }
+  updateSelectionUI();
+}
+
+function updateSelectionUI() {
+  const count = selected.size;
+  $('sel-count').textContent = `Выбрано: ${count}`;
+  $('selection-bar').classList.toggle('show', count > 0);
+}
+
+$('btn-clear').addEventListener('click', () => {
+  selected.clear();
+  render();
+});
+
+$('btn-select-all').addEventListener('click', () => {
+  // Проверяем, все ли видимые треки уже выбраны
+  const allVisibleSelected = filtered.every(s => selected.has(s.file));
+  
+  if (allVisibleSelected) {
+    // Если все выбраны, то снимаем выделение со всех видимых
+    filtered.forEach(s => selected.delete(s.file));
+  } else {
+    // Иначе добавляем все видимые
+    filtered.forEach(s => selected.add(s.file));
+  }
+  render();
+});
+
+$('btn-save-txt').addEventListener('click', () => {
+  // Берем все выбранные треки (в том порядке, в котором они сейчас на экране)
+  const tracks = all.filter(s => selected.has(s.file));
+  
+  let text = `Мой плейлист (${tracks.length} треков)\n`;
+  text += `Дата: ${new Date().toLocaleDateString('ru-RU')}\n\n`;
+  
+  tracks.forEach((s, i) => {
+    text += `${i + 1}. ${s.artist || 'Неизвестный'} - ${s.title}`;
+    if (s.album) text += ` (${s.album})`;
+    text += '\n';
+  });
+
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `songs-${new Date().toISOString().slice(0,10)}.${ext}`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  a.download = `playlist-${new Date().toISOString().slice(0,10)}.txt`;
+  document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-$('dl-btn').addEventListener('click', e => {
-  e.stopPropagation();
-  $('dl-menu').classList.toggle('open');
 });
-$('dl-menu').addEventListener('click', e => {
-  const btn = e.target.closest('button[data-format]');
-  if (!btn) return;
-  download(btn.dataset.format);
-  $('dl-menu').classList.remove('open');
-});
-document.addEventListener('click', () => $('dl-menu').classList.remove('open'));
 
-/* --- Горячие клавиши --- */
+/* --- Служебное --- */
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') $('dl-menu').classList.remove('open');
   if (e.key === '/' && !['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)) {
-    e.preventDefault();
-    $('search').focus();
+    e.preventDefault(); $('search').focus();
   }
 });
-
 ['search','f-artist','f-album','sort'].forEach(id =>
   $(id).addEventListener('input', apply));
 
