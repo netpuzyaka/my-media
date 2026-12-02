@@ -1,7 +1,67 @@
 {
-  "total": 155,
-  "generatedAt": "2026-12-02T15:09:07",
+  "total": 161,
+  "generatedAt": "2026-12-02T15:31:46",
   "songs": [
+    {
+      "title": "Go! Go! Maniac (From \"K-On!!)",
+      "artist": "HO-KAGO TEA TIME",
+      "album": "Go! Go! Maniac (From \"K-ON!!)",
+      "year": null,
+      "track": 1,
+      "genre": "Films/Games",
+      "duration": 251,
+      "file": "HO-KAGO_TEA_TIME_-_Go_Go_Maniac_From_K-On_80631616(1).mp3"
+    },
+    {
+      "title": "U & I",
+      "artist": "HO-KAGO TEA TIME",
+      "album": "Gohan Wa Okazu / U&I (From \"K-On!!\")",
+      "year": null,
+      "track": 2,
+      "genre": "Films/Games",
+      "duration": 276,
+      "file": "HO-KAGO_TEA_TIME_-_U_I_81132109.mp3"
+    },
+    {
+      "title": "Pure Pure Heart",
+      "artist": "HO-KAGO TEA TIME",
+      "album": "Ho-Kago Tea Time II (From \"K-On!!\")",
+      "year": null,
+      "track": 2,
+      "genre": "Films/Games",
+      "duration": 275,
+      "file": "HO-KAGO_TEA_TIME_-_Pure_Pure_Heart_81892283.mp3"
+    },
+    {
+      "title": "Gohan Wa Okazu",
+      "artist": "HO-KAGO TEA TIME",
+      "album": "Ho-Kago Tea Time II (From \"K-On!!\")",
+      "year": null,
+      "track": 5,
+      "genre": "Films/Games",
+      "duration": 192,
+      "file": "HO-KAGO_TEA_TIME_-_Gohan_Wa_Okazu_81132107.mp3"
+    },
+    {
+      "title": "Girls in Wonderland",
+      "artist": "HO-KAGO TEA TIME",
+      "album": "No, Thank You! (From \"K-On!!\")",
+      "year": null,
+      "track": 2,
+      "genre": "Films/Games",
+      "duration": 214,
+      "file": "HO-KAGO_TEA_TIME_-_Girls_in_Wonderland_82051139.mp3"
+    },
+    {
+      "title": "Utauyo!! Miracle (From \"K-On!!\")",
+      "artist": "HO-KAGO TEA TIME",
+      "album": "Utauyo!! Miracle (From \"K-On!!)",
+      "year": null,
+      "track": 1,
+      "genre": "Films/Games",
+      "duration": 242,
+      "file": "HO-KAGO_TEA_TIME_-_Utauyo_Miracle_From_K-On_81892284.mp3"
+    },
     {
       "title": "123СЕРЕГА ПИРАТ - Героинка_СЛИВ_ТРЕКА",
       "artist": "СЕРЕГА ПИРАТ",
